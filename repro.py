@@ -59,7 +59,6 @@ async def insert_session(timeout: int):
         except asyncio.CancelledError as e:
             print(f"long_lived_session: error: {e}")
             await session.execute(text("INSERT INTO asyncpg_issue (name) VALUES ('insert in exception handler')"))
-            await session.commit()
         finally:
             await session.commit()
             print("long_lived_session: done committing")
